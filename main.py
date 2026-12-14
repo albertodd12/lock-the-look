@@ -1,12 +1,12 @@
 import os
 
-TEXT = """LOCK THE LOOK: one character, every shot.
-1) REFERENCE SHEET first: front/side/3-4/back, 6 expressions, 4 poses, palette, outfit+prop close-ups. Anchors never change: face, eye/hair colour+style, 1 signature mark, outfit silhouette, 3 palette colours, head:body ratio. Name her once: 'Mika, 9, bob+red clip, teal hoodie, amber eyes.'
-2) LOCK: same seed family + character reference/IP-Adapter/LoRA (.7-.85) every shot; wardrobe, prop, room frozen; new scene = new background plate only.
-3) SHOT TEMPLATE: '[anchors verbatim]+[action]+[shot/angle]+[lighting]+[style]'; negative: 'different face, extra fingers, outfit change, text, morphing'. One action per 3-5s clip; end frame N = start frame N+1.
-4) VOICE: one preset/cloned voice, fixed pitch+pace; script 2.5 words/sec; TTS first, lip-sync mouth to audio, never re-voice per scene. Ambience -24dB, music -18dB ducked, SFX on action beats.
-5) FINISH: best of 4 takes; fix drift by re-roll with stronger reference, not prompt edits; deflicker, 24fps interpolate, upscale 2x last; export H.264, -14 LUFS.
-TROUBLE: drift->adapter up; outfit swap->anchor it; flicker->motion/CFG down; lips off->shorten line, re-time TTS.
+TEXT = """LOCK THE LOOK: same girl, every shot.
+1) REFERENCE SHEET: front/side/back, 6 expressions, palette, outfit close-ups. Anchors fixed: face, hair/eye colour+style, 1 signature mark, outfit, 3 palette colours, proportions. 'Mika, 9, bob+red clip, teal hoodie, amber eyes.'
+2) LOCK: same seed + reference/IP-Adapter/LoRA (.7-.85) every shot; wardrobe/prop/room frozen; new scene = new background.
+3) TEMPLATE: '[anchors verbatim]+[action]+[shot/angle]+[light]+[style]'; negative: 'different face, extra fingers, outfit change, text, morphing'. One action/3-5s clip; end frame N = start N+1.
+4) VOICE: one preset/cloned voice, fixed pitch+pace; script 2.5 words/sec; TTS first, lip-sync to audio, never re-voice. Ambience -24dB, music -18dB ducked, SFX on beats.
+5) FINISH: best of 4 takes; drift fixed by re-roll, stronger reference, not prompt edits; deflicker, 24fps, upscale 2x last; H.264, -14 LUFS.
+TROUBLE: drift->adapter up; outfit swap->anchor it; flicker->motion down; lips off->shorten line.
 """
 
 def main():
